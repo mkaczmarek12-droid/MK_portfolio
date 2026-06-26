@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mateusz Kaczmarek — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#2B241F;
+  --bg-deep:#211C18;
+  --paper:#F2E9D8;
+  --ink:#2B241F;
+  --cream:#F2E9D8;
+  --cream-dim:#C9BFA9;
+  --sand:#D9C4A3;
+  --cinnamon:#B0703F;
+  --cinnamon-deep:#8B5635;
+  --choc:#4A3527;
+  --rust:#A8512E;
+  --serif:'Fraunces', serif;
+  --sans:'Inter', sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:var(--bg);
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(255,255,255,0.025), transparent 40%),
+    radial-gradient(circle at 85% 75%, rgba(255,255,255,0.02), transparent 45%);
+  color:var(--cream);
+  font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;}
+.wrap{max-width:1140px; margin:0 auto; padding:0 28px;}
+
+/* ===== HEADER STRIP ===== */
+.topline{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:30px 0; border-bottom:1px solid rgba(242,233,216,0.12);
+}
+.mark{
+  font-family:var(--serif); font-weight:600; font-size:19px; color:var(--cream);
+}
+.mark .dot{color:var(--rust);}
+.topline-meta{
+  font-size:13px; color:var(--cream-dim);
+}
+
+/* ===== INTRO ===== */
+.intro{
+  padding:80px 0 60px;
+  display:flex; gap:60px; flex-wrap:wrap; align-items:flex-end;
+}
+.intro-text{ flex:1; min-width:300px; max-width:620px; }
+.intro h1{
+  font-family:var(--serif); font-weight:600; font-size:clamp(34px,4.6vw,54px);
+  line-height:1.18; letter-spacing:-0.5px; color:var(--cream);
+}
+.intro h1 .accent{ color:var(--rust); font-style:italic; }
+.intro p{
+  margin-top:22px; font-size:16px; line-height:1.7; color:var(--cream-dim); max-width:480px;
+}
+.intro-card{
+  flex-shrink:0;
+  background:var(--sand); color:var(--choc);
+  padding:24px 26px; width:230px;
+  transform:rotate(-1.5deg);
+  box-shadow:0 18px 34px -14px rgba(0,0,0,0.5);
+  font-family:var(--sans);
+}
+.intro-card .lbl{ font-size:11px; letter-spacing:1px; text-transform:uppercase; color:#6B4A2E; margin-bottom:14px; font-weight:600;}
+.intro-card .row{ display:flex; justify-content:space-between; font-size:13px; padding:8px 0; border-top:1px solid rgba(43,36,31,0.15);}
+.intro-card .row:first-of-type{border-top:none;}
+.intro-card .row span:last-child{font-weight:600;}
+
+/* ===== PROJECTS — pinned cards on a board ===== */
+.board-label{
+  font-family:var(--sans); font-size:13px; color:var(--cream-dim);
+  letter-spacing:0.5px; margin-bottom:6px; padding-top:30px;
+}
+.board-label strong{ color:var(--cream); font-weight:600; }
+
+.board{
+  position:relative;
+  padding:50px 0 90px;
+  display:flex; flex-wrap:wrap; gap:46px 40px;
+  align-items:flex-start;
+  justify-content:center;
+}
+
+.card{
+  position:relative;
+  flex:1 1 280px;
+  max-width:330px;
+  padding-bottom:6px;
+}
+.card:nth-child(1){ transform:rotate(-2deg); top:6px; }
+.card:nth-child(2){ transform:rotate(1.6deg); top:-10px; }
+.card:nth-child(3){ transform:rotate(-1deg); top:18px; }
+
+.pin{
+  position:absolute; top:-9px; left:50%; transform:translateX(-50%);
+  width:18px; height:18px; border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #E8533A, #A8331E);
+  box-shadow:0 3px 6px rgba(0,0,0,0.4);
+  z-index:5;
+}
+
+.card-inner{
+  background:var(--surface);
+  padding:18px 18px 22px;
+  box-shadow:0 22px 40px -18px rgba(0,0,0,0.55);
+}
+.card:nth-child(1) .card-inner{ background:var(--sand); }
+.card:nth-child(2) .card-inner{ background:var(--cinnamon); }
+.card:nth-child(3) .card-inner{ background:var(--choc); }
+
+.card-shot{
+  border:1px solid rgba(0,0,0,0.15);
+  overflow:hidden;
+  cursor:pointer;
+  position:relative;
+}
+.card-shot::after{
+  content:"↗ powiększ";
+  position:absolute; bottom:10px; right:10px;
+  background:rgba(0,0,0,0.65); color:#fff;
+  font-family:var(--sans); font-size:11px; font-weight:600;
+  padding:5px 10px; border-radius:5px;
+  opacity:0; transition:opacity 0.15s;
+}
+.card-shot:hover::after{ opacity:1; }
+.card-shot img{ width:100%; display:block; }
+
+.card-meta{ padding-top:16px; }
+.card:nth-child(1) .card-meta{ color:#4A3527; }
+.card:nth-child(2) .card-meta{ color:#FBF1E2; }
+.card:nth-child(3) .card-meta{ color:#EFDFC8; }
+
+.card-meta .name{
+  font-family:var(--serif); font-weight:600; font-size:21px; letter-spacing:-0.3px;
+}
+.card-meta .role{
+  font-size:12px; opacity:0.75; margin-top:4px; font-weight:500;
+}
+.card-meta .desc{
+  font-size:13.5px; line-height:1.55; margin-top:12px; opacity:0.92;
+}
+.card-tags{
+  display:flex; flex-wrap:wrap; gap:6px; margin-top:14px;
+}
+.card-tags span{
+  font-size:11px; padding:4px 9px; border-radius:20px;
+  background:rgba(0,0,0,0.13);
+  font-weight:500;
+}
+.card:nth-child(2) .card-tags span, .card:nth-child(3) .card-tags span{
+  background:rgba(255,255,255,0.12);
+}
+
+/* ===== ABOUT STRIP ===== */
+.about{
+  padding:20px 0 70px;
+  border-top:1px solid rgba(242,233,216,0.12);
+  display:flex; gap:50px; flex-wrap:wrap; margin-top:10px;
+}
+.about-col{ flex:1; min-width:240px; }
+.about-col h3{
+  font-family:var(--serif); font-size:15px; font-weight:600; color:var(--rust);
+  margin-top:34px; margin-bottom:14px; letter-spacing:0.2px;
+}
+.about-col p{ font-size:14.5px; line-height:1.7; color:var(--cream-dim); }
+.chip-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top:34px; }
+.chip{
+  font-size:12.5px; padding:7px 14px; border:1px solid rgba(242,233,216,0.22);
+  border-radius:5px; color:var(--cream-dim);
+}
+
+/* ===== CONTACT NOTE ===== */
+.contact-wrap{ padding:10px 0 90px; display:flex; justify-content:center; }
+.note{
+  background:var(--sand); color:#3A2A1B;
+  width:100%; max-width:480px;
+  padding:36px 38px;
+  transform:rotate(0.8deg);
+  box-shadow:0 24px 50px -20px rgba(0,0,0,0.55);
+  text-align:center;
+}
+.note h2{
+  font-family:var(--serif); font-weight:600; font-size:25px; line-height:1.3;
+}
+.note p{ margin-top:14px; font-size:14px; color:#5A4128; }
+.note a{
+  display:inline-block; margin-top:20px;
+  font-family:var(--sans); font-weight:600; font-size:14px;
+  color:#FBF1E2; background:#3A2A1B;
+  padding:12px 26px; border-radius:5px; text-decoration:none;
+}
+.note .links{ margin-top:16px; font-size:12.5px; color:#6B4A2E; }
+.note .links a{ background:none; color:#6B4A2E; padding:0; font-weight:500; text-decoration:underline; }
+
+footer{
+  text-align:center; padding:0 0 50px; font-size:12px; color:var(--cream-dim); opacity:0.6;
+}
+
+/* ===== MODAL ===== */
+.modal-overlay{
+  position:fixed; inset:0; z-index:200;
+  background:rgba(20,15,10,0.6);
+  backdrop-filter:blur(3px);
+  display:none;
+  align-items:center; justify-content:center;
+  padding:24px;
+}
+.modal-overlay.open{ display:flex; }
+.modal-box{
+  background:var(--cream); color:var(--ink);
+  max-width:620px; width:100%; max-height:88vh;
+  overflow-y:auto;
+  border-radius:14px;
+  box-shadow:0 40px 80px -20px rgba(0,0,0,0.5);
+  position:relative;
+}
+.modal-close{
+  position:absolute; top:16px; right:16px; z-index:5;
+  width:34px; height:34px; border-radius:50%;
+  background:rgba(43,36,31,0.08); border:none;
+  font-size:16px; color:var(--ink); cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+}
+.modal-close:hover{ background:rgba(43,36,31,0.16); }
+.modal-img{ border-radius:14px 14px 0 0; overflow:hidden; }
+.modal-img img{ width:100%; display:block; }
+.modal-body{ padding:28px 30px 34px; }
+.modal-body .role{ font-size:12px; color:#9A8F77; font-weight:600; letter-spacing:0.3px; text-transform:uppercase; }
+.modal-body h3{
+  font-family:var(--serif); font-weight:600; font-size:26px; margin-top:8px; letter-spacing:-0.3px;
+}
+.modal-body .lede{ margin-top:12px; font-size:14.5px; color:#6B6452; line-height:1.6; }
+.modal-fields{
+  display:flex; gap:26px; margin-top:22px; padding:18px 0;
+  border-top:1px solid #E6DFCE; border-bottom:1px solid #E6DFCE;
+  flex-wrap:wrap;
+}
+.modal-fields div{ font-size:11px; color:#9A8F77; font-weight:600; text-transform:uppercase; }
+.modal-fields div span{ display:block; font-size:13.5px; color:var(--ink); margin-top:5px; font-weight:500; text-transform:none; }
+.modal-body .long p{ font-size:14.5px; line-height:1.7; color:#4A4232; margin-top:16px; }
+.modal-tags{ display:flex; gap:7px; margin-top:20px; flex-wrap:wrap; }
+.modal-tags span{
+  font-size:11.5px; padding:5px 11px; border-radius:20px; background:#EDE5D2; color:#5A4F38; font-weight:500;
+}
+
+
+@media (max-width:760px){
+  .board{ flex-direction:column; align-items:center; gap:54px; }
+  .card{ top:0 !important; max-width:420px; }
+  .intro{ flex-direction:column; align-items:flex-start; }
+  .intro-card{ transform:rotate(-1deg); }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="topline">
+    <div class="mark">Mateusz Kaczmarek<span class="dot">.</span></div>
+    <div class="topline-meta">Poznań · Informatyka, Collegium Da Vinci</div>
+  </div>
+
+  <section class="intro">
+    <div class="intro-text">
+      <h1>Projektuję strony, które <span class="accent">wyglądają</span> tak samo dobrze, jak działają.</h1>
+      <p>Studiuję informatykę i zajmuję się front-endem — od pierwszego szkicu layoutu do gotowego, responsywnego kodu. Poniżej trzy projekty, które zaprojektowałem i zakodowałem od podstaw.</p>
+    </div>
+    <div class="intro-card">
+      <div class="lbl">Notatka</div>
+      <div class="row"><span>Kierunek</span><span>Informatyka</span></div>
+      <div class="row"><span>Uczelnia</span><span>CDV Poznań</span></div>
+      <div class="row"><span>Dostępność</span><span>otwarty na pracę</span></div>
+    </div>
+  </section>
+
+  <div class="board-label">Trzy projekty przypięte na <strong>biurku</strong> — kliknij, żeby powiększyć obraz</div>
+
+  <section class="board">
+
+    <article class="card">
+      <div class="pin"></div>
+      <div class="card-inner">
+        <div class="card-shot" onclick="openModal('forma')"><img src="images/project1.png" alt="Forma — apka treningowa"></div>
+        <div class="card-meta">
+          <div class="name">Forma</div>
+          <div class="role">Apka treningowa — landing page</div>
+          <p class="desc">Hero zamieniony w panel danych treningowych — bez zdjęć siłowni, tylko liczby i wykres postępu.</p>
+          <div class="card-tags"><span>HTML</span><span>CSS</span><span>Figma</span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="pin"></div>
+      <div class="card-inner">
+        <div class="card-shot" onclick="openModal('winylowa')"><img src="images/project2.png" alt="Winylowa — sklep płytowy"></div>
+        <div class="card-meta">
+          <div class="name">Winylowa</div>
+          <div class="role">Sklep płytowy — landing page</div>
+          <p class="desc">Katalog płyt zaprojektowany jak biblioteczna kartoteka — numer, rok i gatunek przy każdej pozycji.</p>
+          <div class="card-tags"><span>HTML</span><span>CSS</span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="pin"></div>
+      <div class="card-inner">
+        <div class="card-shot" onclick="openModal('meridian')"><img src="images/project3.png" alt="Meridian — nieruchomości premium"></div>
+        <div class="card-meta">
+          <div class="name">Meridian</div>
+          <div class="role">Nieruchomości premium — landing page</div>
+          <p class="desc">Oferty pokazane jako tabela: adres, metraż, cena — konkretne dane zamiast aranżacji wnętrz.</p>
+          <div class="card-tags"><span>HTML</span><span>CSS</span><span>Figma</span></div>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="about">
+    <div class="about-col">
+      <h3>Jak pracuję</h3>
+      <p>Nie traktuję designu i kodu jako dwóch etapów. Layout, typografia i kolor powstają razem z HTML-em — szybciej widzę, co naprawdę działa, niż gdybym projektował wcześniej w odseparowanym pliku.</p>
+    </div>
+    <div class="about-col">
+      <h3>Czym się kieruję</h3>
+      <p>Każdy z trzech projektów wyżej rozwiązuje inny problem layoutu — dane jako hero, katalog jako siatka, tabela jako oferta. Lubię, kiedy forma strony wynika z tego, co ma komunikować.</p>
+    </div>
+    <div class="about-col">
+      <h3>Narzędzia</h3>
+      <div class="chip-row">
+        <span class="chip">HTML</span>
+        <span class="chip">CSS</span>
+        <span class="chip">JavaScript</span>
+        <span class="chip">Git</span>
+        <span class="chip">Python</span>
+        <span class="chip">Figma</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-wrap">
+    <div class="note">
+      <h2>Masz projekt albo pracę dla mnie?</h2>
+      <p>Odpiszę szybko — najlepiej napisać bezpośrednio na e-mail.</p>
+      <a href="mailto:mateusz.kaczmarek@example.com">mateusz.kaczmarek@example.com</a>
+      <div class="links">
+        <a href="#">github.com/mateuszkaczmarek</a> · <a href="#">linkedin.com/in/mateuszkaczmarek</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>Mateusz Kaczmarek · Collegium Da Vinci · 2026</footer>
+
+</div>
+
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this) closeModal()">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-img"><img id="modalImg" src="" alt=""></div>
+    <div class="modal-body">
+      <div class="role" id="modalRole"></div>
+      <h3 id="modalTitle"></h3>
+      <p class="lede" id="modalLede"></p>
+      <div class="modal-fields" id="modalFields"></div>
+      <div class="long" id="modalLong"></div>
+      <div class="modal-tags" id="modalTags"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const projects = {
+  forma: {
+    role: "Apka treningowa — landing page",
+    title: "Forma",
+    lede: "Hero zamieniony w panel danych treningowych — bez zdjęć siłowni, tylko liczby i wykres postępu.",
+    img: "images/project1.png",
+    fields: [["Rola","Design + kod"],["Czas","5 dni"],["Narzędzia","Figma, HTML, CSS"]],
+    long: [
+      "Apki fitness zwykle stawiają na motywacyjne zdjęcia i duże slogany. Tu hero to panel ze statystykami — wzrost siły, liczba sesji, średnia objętość — żeby strona od razu mówiła językiem liczb.",
+      "Mini-wykres słupkowy jest w czystym CSS, bez biblioteki. Całość oparta na regularnej siatce, która trzyma wszystkie elementy w jednej linii."
+    ],
+    tags: ["HTML","CSS","Figma"]
+  },
+  winylowa: {
+    role: "Sklep płytowy — landing page",
+    title: "Winylowa",
+    lede: "Katalog płyt zaprojektowany jak biblioteczna kartoteka — numer, rok i gatunek przy każdej pozycji.",
+    img: "images/project2.png",
+    fields: [["Rola","Design + kod"],["Czas","4 dni"],["Narzędzia","HTML, CSS"]],
+    long: [
+      "Zamiast nastrojowych zdjęć okładek, każda płyta ma numer katalogowy, gatunek i rok wydania w mono foncie — jak w bibliotecznej kartotece.",
+      "Statystyki sklepu (liczba pozycji, nowości, wytwórnie) są wyeksponowane jako duże liczby w rzędzie, żeby dawać poczucie skali katalogu."
+    ],
+    tags: ["HTML","CSS"]
+  },
+  meridian: {
+    role: "Nieruchomości premium — landing page",
+    title: "Meridian",
+    lede: "Oferty pokazane jako tabela: adres, metraż, cena — konkretne dane zamiast aranżacji wnętrz.",
+    img: "images/project3.png",
+    fields: [["Rola","Design + kod"],["Czas","6 dni"],["Narzędzia","Figma, HTML, CSS"]],
+    long: [
+      "Strony nieruchomości premium zwykle stawiają na duże zdjęcia wnętrz. Tu główny element to tabela ofert z adresem, metrażem i ceną — konkretne liczby budują więcej zaufania niż aranżacja.",
+      "Niebieski akcent jest zarezerwowany wyłącznie dla cen, żeby wzrok od razu trafiał na najważniejszą liczbę w każdym wierszu."
+    ],
+    tags: ["HTML","CSS","Figma"]
+  }
+};
+
+function openModal(key){
+  const p = projects[key];
+  document.getElementById('modalImg').src = p.img;
+  document.getElementById('modalImg').alt = p.title;
+  document.getElementById('modalRole').textContent = p.role;
+  document.getElementById('modalTitle').textContent = p.title;
+  document.getElementById('modalLede').textContent = p.lede;
+  document.getElementById('modalFields').innerHTML = p.fields.map(f => `<div>${f[0]}<span>${f[1]}</span></div>`).join('');
+  document.getElementById('modalLong').innerHTML = p.long.map(t => `<p>${t}</p>`).join('');
+  document.getElementById('modalTags').innerHTML = p.tags.map(t => `<span>${t}</span>`).join('');
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'Escape') closeModal();
+});
+</script>
+
+</body>
+</html>
